@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Valley Society - Community Notice Board</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">GV</div>
+                    <div class="logo-text">
+                        <h1>Silver Town</h1>
+                        <p>Community Notice Board</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')" class="active">Home</a></li>
+                        <li><a href="#" onclick="showSection('events')">Events</a></li>
+                        <li><a href="#" onclick="showSection('classifieds')">Buy/Sell/Rent</a></li>
+                        <li><a href="#" onclick="showSection('contacts')">Contacts</a></li>
+                        <li><a href="#" onclick="showSection('local')">Local Business</a></li>
+                    </ul>
+                </nav>
+                <button class="admin-btn" onclick="showAdminModal()">Admin Login</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="welcome-banner">
+                    <h2>Silver Town</h2>
+                    <p>Stay connected with your community through our digital notice board</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">245</div>
+                        <p>Active Residents</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <p>Current Notices</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <p>Upcoming Events</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <p>Local Partners</p>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem 0; color: #333;">Latest Announcements</h3>
+                <div class="notice-grid" id="noticesContainer">
+                    <div class="notice-card urgent">
+                        <div class="notice-header">
+                            <span class="notice-type urgent">Urgent</span>
+                            <span class="notice-date">Aug 8, 2025</span>
+                        </div>
+                        <h4>Water Supply Maintenance</h4>
+                        <p>Water supply will be suspended tomorrow (Aug 9) from 10 AM to 4 PM for maintenance work on the main pipeline. Please store water accordingly.</p>
+                        <p><strong>Posted by:</strong> Society Admin</p>
+                    </div>
+
+                    <div class="notice-card event">
+                        <div class="notice-header">
+                            <span class="notice-type event">Event</span>
+                            <span class="notice-date">Aug 7, 2025</span>
+                        </div>
+                        <h4>Independence Day Celebration</h4>
+                        <p>Join us for Independence Day celebrations on Aug 15 at 8 AM in the community garden. Flag hoisting followed by cultural programs and refreshments.</p>
+                        <p><strong>Posted by:</strong> Cultural Committee</p>
+                    </div>
+
+                    <div class="notice-card">
+                        <div class="notice-header">
+                            <span class="notice-type general">General</span>
+                            <span class="notice-date">Aug 6, 2025</span>
+                        </div>
+                        <h4>Parking Guidelines</h4>
+                        <p>Please ensure vehicles are parked only in designated areas. Unauthorized parking will result in towing. Visitor parking is available near gate 2.</p>
+                        <p><strong>Posted by:</strong> Security Team</p>
+                    </div>
+
+                    <div class="notice-card">
+                        <div class="notice-header">
+                            <span class="notice-type general">General</span>
+                            <span class="notice-date">Aug 5, 2025</span>
+                        </div>
+                        <h4>Maintenance Fee Due</h4>
+                        <p>Monthly maintenance fee for August is due by Aug 15. Please pay online or at the office. Late payment charges will apply after the due date.</p>
+                        <p><strong>Posted by:</strong> Accounts Department</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events" class="section">
+                <h2 style="margin-bottom: 2rem; color: #333;">Community Events</h2>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">15</div>
+                            <div class="event-month">August</div>
+                        </div>
+                        <div class="event-content">
+                            <h4>Independence Day Celebration</h4>
+                            <p><strong>Time:</strong> 8:00 AM - 11:00 AM</p>
+                            <p><strong>Venue:</strong> Community Garden</p>
+                            <p>Join us for flag hoisting, patriotic songs, and cultural performances. Refreshments will be served.</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">20</div>
+                            <div class="event-month">August</div>
+                        </div>
+                        <div class="event-content">
+                            <h4>Yoga & Wellness Workshop</h4>
+                            <p><strong>Time:</strong> 6:30 AM - 8:00 AM</p>
+                            <p><strong>Venue:</strong> Club House</p>
+                            <p>Learn basic yoga poses and meditation techniques. Suitable for all age groups. Free for residents.</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">25</div>
+                            <div class="event-month">August</div>
+                        </div>
+                        <div class="event-content">
+                            <h4>Kids Talent Show</h4>
+                            <p><strong>Time:</strong> 4:00 PM - 6:00 PM</p>
+                            <p><strong>Venue:</strong> Community Hall</p>
+                            <p>Children showcase their talents in singing, dancing, poetry, and more. Prizes for all participants!</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-date">
+                            <div class="event-day">30</div>
+                            <div class="event-month">August</div>
+                        </div>
+                        <div class="event-content">
+                            <h4>Monthly Society Meeting</h4>
+                            <p><strong>Time:</strong> 7:00 PM - 9:00 PM</p>
+                            <p><strong>Venue:</strong> Conference Room</p>
+                            <p>Discuss society matters, new policies, and resident concerns. All homeowners invited.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Classifieds Section -->
+            <section id="classifieds" class="section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 style="color: #333;">Buy, Sell & Rent</h2>
+                    <button class="btn" onclick="showPostAdModal()">Post Your Ad</button>
+                </div>
+                
+                <div class="classifieds-grid" id="classifiedsContainer">
+                    <div class="classified-card">
+                        <div class="classified-image">🚗</div>
+                        <div class="classified-content">
+                            <span class="classified-type sell">For Sale</span>
+                            <h4>Maruti Swift 2019</h4>
+                            <div class="price">₹6,50,000</div>
+                            <p>Well maintained, single owner, 45,000 km driven. All documents clear.</p>
+                            <p><strong>Contact:</strong> Rajesh - A-304 | 9876543210</p>
+                        </div>
+                    </div>
+
+                    <div class="classified-card">
+                        <div class="classified-image">🏠</div>
+                        <div class="classified-content">
+                            <span class="classified-type rent">For Rent</span>
+                            <h4>2BHK Apartment</h4>
+                            <div class="price">₹25,000/month</div>
+                            <p>Fully furnished, 2nd floor, park facing. Available from September 1st.</p>
+                            <p><strong>Contact:</strong> Priya - B-201 | 9876543211</p>
+                        </div>
+                    </div>
+
+                    <div class="classified-card">
+                        <div class="classified-image">📚</div>
+                        <div class="classified-content">
+                            <span class="classified-type sell">For Sale</span>
+                            <h4>Study Table & Chair</h4>
+                            <div class="price">₹3,500</div>
+                            <p>Wooden study table with drawers and ergonomic chair. Perfect for students.</p>
+                            <p><strong>Contact:</strong> Amit - C-105 | 9876543212</p>
+                        </div>
+                    </div>
+
+                    <div class="classified-card">
+                        <div class="classified-image">🚲</div>
+                        <div class="classified-content">
+                            <span class="classified-type buy">Wanted</span>
+                            <h4>Kids Bicycle</h4>
+                            <div class="price">Budget: ₹2,000-3,000</div>
+                            <p>Looking for a good condition bicycle for 8-year-old. Preferably with training wheels.</p>
+                            <p><strong>Contact:</strong> Sunita - D-302 | 9876543213</p>
+                        </div>
+                    </div>
+
+                    <div class="classified-card">
+                        <div class="classified-image">📱</div>
+                        <div class="classified-content">
+                            <span class="classified-type sell">For Sale</span>
+                            <h4>iPhone 13 - 128GB</h4>
+                            <div class="price">₹45,000</div>
+                            <p>Excellent condition, with original box and charger. 11 months warranty remaining.</p>
+                            <p><strong>Contact:</strong> Vikash - A-108 | 9876543214</p>
+                        </div>
+                    </div>
+
+                    <div class="classified-card">
+                        <div class="classified-image">🏠</div>
+                        <div class="classified-content">
+                            <span class="classified-type rent">For Rent</span>
+                            <h4>Parking Space</h4>
+                            <div class="price">₹2,000/month</div>
+                            <p>Covered parking space available for rent. Ground floor, easy access.</p>
+                            <p><strong>Contact:</strong> Mukesh - B-405 | 9876543215</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacts Section -->
+            <section id="contacts" class="section">
+                <h2 style="margin-bottom: 2rem; color: #333;">Important Contacts</h2>
+                <div class="contact-grid">
+                    <!-- Emergency Contacts -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon emergency">🚨</div>
+                            <div>
+                                <h4>Emergency Services</h4>
+                                <p style="color: #666;">24/7 Available</p>
+                            </div>
+                        </div>
+                        <p><strong>Police:</strong> 100</p>
+                        <p><strong>Fire:</strong> 101</p>
+                        <p><strong>Ambulance:</strong> 108</p>
+                        <p><strong>Security Office:</strong> 9876543216</p>
+                    </div>
+
+                    <!-- Society Management -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon admin">👥</div>
+                            <div>
+                                <h4>Society Management</h4>
+                                <p style="color: #666;">Office Hours: 9 AM - 6 PM</p>
+                            </div>
+                        </div>
+                        <p><strong>President:</strong> Mr. Sharma - 9876543217</p>
+                        <p><strong>Secretary:</strong> Mrs. Gupta - 9876543218</p>
+                        <p><strong>Treasurer:</strong> Mr. Singh - 9876543219</p>
+                        <p><strong>Office:</strong> 011-25678901</p>
+                    </div>
+
+                    <!-- Utilities -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon utility">⚡</div>
+                            <div>
+                                <h4>Utility Services</h4>
+                                <p style="color: #666;">Maintenance & Repairs</p>
+                            </div>
+                        </div>
+                        <p><strong>Electricity:</strong> 1912</p>
+                        <p><strong>Water Supply:</strong> 1916</p>
+                        <p><strong>Gas:</strong> 1906</p>
+                        <p><strong>Maintenance:</strong> 9876543220</p>
+                    </div>
+
+                    <!-- Medical Services -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon service">🏥</div>
+                            <div>
+                                <h4>Medical Services</h4>
+                                <p style="color: #666;">Healthcare Support</p>
+                            </div>
+                        </div>
+                        <p><strong>Dr. Mehta (General):</strong> 9876543221</p>
+                        <p><strong>Dr. Patel (Pediatric):</strong> 9876543222</p>
+                        <p><strong>Green Valley Clinic:</strong> 011-25678902</p>
+                        <p><strong>Pharmacy:</strong> 9876543223</p>
+                    </div>
+
+                    <!-- Transportation -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon service">🚕</div>
+                            <div>
+                                <h4>Transportation</h4>
+                                <p style="color: #666;">Local Transport</p>
+                            </div>
+                        </div>
+                        <p><strong>Auto Stand:</strong> 9876543224</p>
+                        <p><strong>Cab Service:</strong> 9876543225</p>
+                        <p><strong>School Bus:</strong> 9876543226</p>
+                        <p><strong>Metro Station:</strong> 2.5 km away</p>
+                    </div>
+
+                    <!-- Housekeeping Services -->
+                    <div class="contact-card">
+                        <div class="contact-header">
+                            <div class="contact-icon service">🧹</div>
+                            <div>
+                                <h4>Housekeeping</h4>
+                                <p style="color: #666;">Cleaning Services</p>
+                            </div>
+                        </div>
+                        <p><strong>Cleaning Staff:</strong> 9876543227</p>
+                        <p><strong>Gardener:</strong> 9876543228</p>
+                        <p><strong>Electrician:</strong> 9876543229</p>
+                        <p><strong>Plumber:</strong> 9876543230</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Local Business Section -->
+            <section id="local" class="section">
+                <h2 style="margin-bottom: 2rem; color: #333;">Local Business Directory</h2>
+                <div class="business-grid">
+                    <!-- Grocery Stores -->
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo grocery">🛒</div>
+                            <div>
+                                <h4>Fresh Mart Grocery</h4>
+                                <p style="color: #666;">Daily Essentials</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Shop 12, Green Valley Market</p>
+                        <p><strong>Phone:</strong> 9876543231</p>
+                        <p><strong>Hours:</strong> 7 AM - 10 PM</p>
+                        <p><strong>Special:</strong> Home delivery available</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo medical">⚕️</div>
+                            <div>
+                                <h4>HealthCare Pharmacy</h4>
+                                <p style="color: #666;">Medical Store</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Near Gate 1, Main Road</p>
+                        <p><strong>Phone:</strong> 9876543232</p>
+                        <p><strong>Hours:</strong> 24/7</p>
+                        <p><strong>Special:</strong> Online ordering & emergency delivery</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo education">📚</div>
+                            <div>
+                                <h4>Little Scholars School</h4>
+                                <p style="color: #666;">Nursery to 5th Grade</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Sector 15, Green Valley</p>
+                        <p><strong>Phone:</strong> 011-25678903</p>
+                        <p><strong>Hours:</strong> 8 AM - 2 PM</p>
+                        <p><strong>Special:</strong> After-school activities available</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo repair">🔧</div>
+                            <div>
+                                <h4>QuickFix Services</h4>
+                                <p style="color: #666;">Home Repairs</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Service available at home</p>
+                        <p><strong>Phone:</strong> 9876543233</p>
+                        <p><strong>Hours:</strong> 9 AM - 8 PM</p>
+                        <p><strong>Special:</strong> AC, plumbing, electrical repairs</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo grocery">🍕</div>
+                            <div>
+                                <h4>Tasty Bites Restaurant</h4>
+                                <p style="color: #666;">Multi-cuisine</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Green Valley Commercial Complex</p>
+                        <p><strong>Phone:</strong> 9876543234</p>
+                        <p><strong>Hours:</strong> 11 AM - 11 PM</p>
+                        <p><strong>Special:</strong> Home delivery within 5km</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo medical">💪</div>
+                            <div>
+                                <h4>FitLife Gym</h4>
+                                <p style="color: #666;">Fitness Center</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Block C, Green Valley</p>
+                        <p><strong>Phone:</strong> 9876543235</p>
+                        <p><strong>Hours:</strong> 5 AM - 10 PM</p>
+                        <p><strong>Special:</strong> Resident discount available</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo education">✂️</div>
+                            <div>
+                                <h4>Style Studio</h4>
+                                <p style="color: #666;">Salon & Spa</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Shop 5, Green Valley Market</p>
+                        <p><strong>Phone:</strong> 9876543236</p>
+                        <p><strong>Hours:</strong> 9 AM - 8 PM</p>
+                        <p><strong>Special:</strong> Bridal packages & home service</p>
+                    </div>
+
+                    <div class="business-card">
+                        <div class="business-header">
+                            <div class="business-logo repair">🧼</div>
+                            <div>
+                                <h4>Clean & Fresh Laundry</h4>
+                                <p style="color: #666;">Dry Cleaning</p>
+                            </div>
+                        </div>
+                        <p><strong>Address:</strong> Near Gate 2, Main Road</p>
+                        <p><strong>Phone:</strong> 9876543237</p>
+                        <p><strong>Hours:</strong> 8 AM - 8 PM</p>
+                        <p><strong>Special:</strong> Pick-up & drop service</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adminModal')">&times;</span>
+            <h3 style="margin-bottom: 1.5rem; color: #333;">Admin Login</h3>
+            <form onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboard" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('adminDashboard')">&times;</span>
+            <h3 style="margin-bottom: 1.5rem; color: #333;">Admin Dashboard</h3>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                <button class="btn" onclick="showPostNoticeForm()">Post Notice</button>
+                <button class="btn" onclick="showPostEventForm()">Add Event</button>
+                <button class="btn" onclick="logout()" style="background: #ff6b6b;">Logout</button>
+            </div>
+
+            <div id="postNoticeForm" style="display: none;">
+                <h4 style="margin-bottom: 1rem; color: #333;">Post New Notice</h4>
+                <div class="success-message" id="noticeSuccess"></div>
+                <form onsubmit="postNotice(event)">
+                    <div class="form-group">
+                        <label for="noticeTitle">Title:</label>
+                        <input type="text" id="noticeTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="noticeType">Type:</label>
+                        <select id="noticeType" required>
+                            <option value="general">General</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="event">Event</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noticeContent">Content:</label>
+                        <textarea id="noticeContent" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postedBy">Posted By:</label>
+                        <input type="text" id="postedBy" required>
+                    </div>
+                    <button type="submit" class="btn">Post Notice</button>
+                </form>
+            </div>
+
+            <div id="postEventForm" style="display: none;">
+                <h4 style="margin-bottom: 1rem; color: #333;">Add New Event</h4>
+                <div class="success-message" id="eventSuccess"></div>
+                <form onsubmit="postEvent(event)">
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title:</label>
+                        <input type="text" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">Date:</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time:</label>
+                        <input type="text" id="eventTime" placeholder="e.g., 8:00 AM - 11:00 AM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventVenue">Venue:</label>
+                        <input type="text" id="eventVenue" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Description:</label>
+                        <textarea id="eventDescription" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Add Event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Ad Modal -->
+    <div id="postAdModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('postAdModal')">&times;</span>
+            <h3 style="margin-bottom: 1.5rem; color: #333;">Post Your Advertisement</h3>
+            <div class="success-message" id="adSuccess"></div>
+            <form onsubmit="postAd(event)">
+                <div class="form-group">
+                    <label for="adType">Type:</label>
+                    <select id="adType" required>
+                        <option value="sell">For Sale</option>
+                        <option value="rent">For Rent</option>
+                        <option value="buy">Wanted to Buy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adTitle">Title:</label>
+                    <input type="text" id="adTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="adPrice">Price:</label>
+                    <input type="text" id="adPrice" placeholder="e.g., ₹25,000 or ₹2,000/month" required>
+                </div>
+                <div class="form-group">
+                    <label for="adDescription">Description:</label>
+                    <textarea id="adDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="adContact">Contact Info:</label>
+                    <input type="text" id="adContact" placeholder="Name - Flat No | Phone" required>
+                </div>
+                <button type="submit" class="btn">Post Advertisement</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
